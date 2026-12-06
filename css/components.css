@@ -1,0 +1,112 @@
+/* Formal mode font system: every element resolves to one of three user-selected roles. */
+.font-picker { display: none; }
+body.formal {
+  --formal-display: 'Funnel Display';
+  --formal-body: 'Raleway';
+  --formal-interface: 'Montserrat';
+}
+
+body.formal,
+body.formal .resume-content,
+body.formal .intro-copy,
+body.formal .timeline-entry,
+body.formal .timeline-entry li,
+body.formal .publication-card p,
+body.formal .edu-grid p,
+body.formal .project-list p,
+body.formal .achievement p { font-family: var(--formal-body), sans-serif; }
+
+body.formal .intro-panel h2,
+body.formal .section-title h3,
+body.formal .avatar { font-family: var(--formal-display), serif; }
+
+body.formal .quest-log,
+body.formal .quest-log nav a,
+body.formal .contact-box,
+body.formal .contact-item,
+body.formal .resume-download,
+body.formal footer,
+body.formal .font-picker,
+body.formal .font-picker select,
+body.formal .tiny-label,
+body.formal .skill-label,
+body.formal .project-tag,
+body.formal .entry-head h4,
+body.formal .entry-head p,
+body.formal .job-title,
+body.formal .publication-card h4,
+body.formal .edu-grid h4,
+body.formal .project-list h4,
+body.formal .year,
+body.formal .level,
+body.formal .chips span { font-family: var(--formal-interface), sans-serif; }
+
+body.formal .resume-content .section-title .tiny-label,
+body.formal .resume-content .tiny-label,
+body.formal .resume-content .skill-label,
+body.formal .resume-content .project-tag { font-family: var(--formal-interface), sans-serif !important; }
+
+/* Formal mode contrast fixes for secondary actions and academic details. */
+body.formal .publication-card a { color: #72e6ff; }
+body.formal .edu-grid strong { color: #f2eee7; }
+
+body.formal .font-picker {
+  display: block;
+  position: absolute;
+  top: 26px;
+  right: 7vw;
+  z-index: 2;
+  display: block;
+  width: min(430px, calc(100% - 14vw));
+  color: #aeb0b9;
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+body.formal .font-picker-title { margin: 0 0 9px; color: #72e6ff; }
+body.formal .font-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+body.formal .font-picker label { display: grid; gap: 5px; color: #aeb0b9; letter-spacing: .06em; }
+body.formal .font-picker select {
+  width: 100%;
+  min-width: 0;
+  appearance: auto;
+  background: rgba(13, 17, 25, .9);
+  border: 1px solid rgba(114, 230, 255, .4);
+  box-shadow: none;
+  color: #f2eee7;
+  padding: 8px 7px;
+  font-size: 11px;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+body.formal .font-picker select:focus-visible { outline: 2px solid #72e6ff; outline-offset: 2px; }
+
+@media(max-width:900px) {
+  body.formal .font-picker { position: static; width: 100%; margin: 0 0 28px; }
+  body.formal .font-picker-grid { grid-template-columns: 1fr; }
+}
+/* Formal mode: restrained type, neutral palette, no game icons. */
+ body.formal{--ink:#e6e1d8;--muted:#aaa69d;--paper:#14171b;--line:#3a4148;--purple:#c9c1b1;--purple-dark:#0b0e12;--pink:#c8a66a;--yellow:#b9ad8f;--shadow:#060709;background:var(--paper);color:var(--ink);font-family:var(--formal-body),sans-serif}
+ body.formal .quest-log,body.formal .quest-log nav a,body.formal .contact-box,body.formal .contact-item,body.formal .resume-download,body.formal footer{font-family:var(--formal-interface),sans-serif}
+body.formal .quest-log{background:#171b20;border-color:#59616a}
+ body.formal .resume-content{--main-primary:var(--formal-display),serif;--main-secondary:var(--formal-body),sans-serif;background-color:#14171b;color:var(--ink)}
+ body.formal .resume-content .section-title .tiny-label{font-family:var(--formal-interface),sans-serif!important}
+body.formal .resume-content .nav-icon,body.formal .resume-content .section-icon,body.formal .quest-log .nav-icon,body.formal .contact-symbol,body.formal .contact-summary-icons,body.formal .main-side-quest{display:none}
+body.formal .book-icon,body.formal .trophy{display:none}
+body.formal .menu-item{gap:0}
+body.formal .section-title{gap:0}
+body.formal .avatar-frame{background:#30363d;border-color:#747b82;box-shadow:5px 5px 0 #080a0d}
+ body.formal .avatar{font-family:var(--formal-display),serif;color:#e6e1d8;text-shadow:none}
+ body.formal .level{background:#c9c1b1;color:#14171b;border-color:#747b82;font-family:var(--formal-interface),sans-serif;font-size:9px}
+body.formal .quest-log nav a:hover,body.formal .quest-log nav a.active{background:#22282e;color:#e6e1d8;border-left-color:#c8a66a}
+body.formal .resume-content .publication-card,body.formal .resume-content .edu-grid article,body.formal .resume-content .project-list article{background:rgba(20,23,27,.78);border-color:#69727a;box-shadow:5px 5px 0 #080a0d;color:#e6e1d8}
+body.formal .resume-content .achievement{background:#292e33;border-color:#69727a;box-shadow:5px 5px 0 #080a0d;color:#e6e1d8}
+body.formal .resume-content .chips span{background:#22282e;border-color:#8c918e;color:#e6e1d8}
+body.formal .profile-picture{border-color:#69727a;box-shadow:6px 6px 0 #080a0d}
+body.formal footer{background:#0f1216;background-image:none;color:#aaa69d;text-shadow:none}
+body.formal .resume-download{background:#22282e;color:#e6e1d8;border-color:#8c918e;box-shadow:3px 3px 0 #080a0d}
+ .resume-content .tiny-label,.resume-content .skill-label,.resume-content .project-tag{font-family:'Press Start 2P',monospace}
+ body.formal .resume-content .tiny-label,body.formal .resume-content .skill-label,body.formal .resume-content .project-tag{font-family:var(--formal-interface),sans-serif!important}
+.resume-content:before{display:none}
+.mode-icon{font-size:18px;line-height:1;filter:saturate(.85)}
+

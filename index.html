@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pranshul Kushwaha — SDE 3, AI/ML engineer, and software developer." />
+  <title>PRANSHUL.EXE // Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Funnel+Display:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700;900&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@300;400;500;600;700;800&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Open+Sans:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Geist+Pixel&family=Honk&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="formal">
+  <div class="pixel-world" aria-hidden="true"></div>
+  <canvas id="gradient-canvas" aria-hidden="true"></canvas>
+  <aside class="quest-log">
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false">
+      MENU <span>☰</span>
+    </button>
+    <div class="avatar-frame">
+      <div class="avatar">PRANSHUL KUSHWAHA</div>
+      <button class="level" id="themeToggle" type="button" aria-label="Switch to Game mode" aria-pressed="false" onclick="document.body.classList.toggle('formal'); this.classList.toggle('is-formal', document.body.classList.contains('formal')); this.querySelector('.mode-icon').textContent = document.body.classList.contains('formal') ? '🎮' : '🏢'; this.setAttribute('aria-pressed', String(document.body.classList.contains('formal'))); this.setAttribute('aria-label', document.body.classList.contains('formal') ? 'Switch to Game mode' : 'Switch to Formal mode');">
+        <span class="mode-icon" aria-hidden="true">🎮</span>
+      </button>
+    </div>
+    <nav aria-label="Resume sections">
+      <a class="active" href="#about">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/human.png" alt="" />
+          <span>ABOUT</span>
+        </span>
+      </a>
+      <a href="#experience">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/open_scroll.png" alt="" />
+          <span>EXPERIENCE</span>
+        </span>
+      </a>
+      <a href="#publications">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/scroll.png" alt="" />
+          <span>PUBLICATIONS</span>
+        </span>
+      </a>
+      <a href="#education">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/school.png" alt="" />
+          <span>EDUCATION</span>
+        </span>
+      </a>
+      <a href="#projects">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/computer.png" alt="" />
+          <span>ACADEMIC PROJECTS</span>
+        </span>
+      </a>
+      <a href="#achievements">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/trophy.png" alt="" />
+          <span>ACHIEVEMENTS</span>
+        </span>
+      </a>
+      <a href="#skills">
+        <span class="menu-item">
+          <img class="nav-icon" src="assets/icons/tools.png" alt="" />
+          <span>SKILLS</span>
+        </span>
+      </a>
+    </nav>
+    <a class="resume-download" href="resume/Pranshul_Resume_2026.pdf" download>DOWNLOAD RESUME ↓</a>
+    <details class="contact-box">
+      <summary>
+        <span>CONTACT</span>
+        <span class="contact-summary-icons">
+          <span>✉</span>
+          <span>in</span>
+          <span>☎</span>
+        </span>
+      </summary>
+      <div class="contact-links">
+        <a class="contact-item" href="mailto:pranshu.kushwaha@gmail.com">
+          <span class="contact-symbol">✉</span>
+          <span>pranshu.kushwaha@gmail.com</span>
+        </a>
+        <a class="contact-item" href="tel:+917415741560">
+          <span class="contact-symbol">☎</span>
+          <span>+91 74157 41560</span>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/pranshul-kushwaha" target="_blank" rel="noreferrer">
+          <span class="contact-symbol">in</span>
+          <span>LINKEDIN ↗</span>
+        </a>
+      </div>
+    </details>
+  </aside>
+  <div class="game-layout" id="top">
+    <main class="resume-content">
+      <section class="intro-panel" id="about">
+        <div>
+          <p class="tiny-label section-kicker">
+            <img class="section-icon" src="assets/icons/human.png" alt="" />
+            ABOUT
+          </p>
+          <h2>
+            Hi !! I'm
+            <span>Pranshul</span>
+          </h2>
+          <h3>
+            Senior AI Engineer, Research Enthusiast &amp; Lifelong Geek
+          </h3>
+          <p class="intro-copy">
+            I'm a Senior AI Engineer with <b><em>5+ years of experience</em></b>. 
+            My work spans theoretical computer science, systems software, 
+            and AI/ML — from networking and operating systems to modern AI applications. 
+            I hold an <b><em>M.Tech (Master’s) in Computer Science from IISc Bangalore</em></b>, 
+            with published research. I am passionate about exploring theoretical and mathematical 
+            foundations of computer science.
+          </p>
+        </div>
+        <img class="profile-picture" src="assets/images/profile_pic.jpg" alt="Portrait of Pranshul Kushwaha" />
+      </section>
+
+      <section class="resume-section" id="experience">
+        <div class="section-title">
+          <img class="section-icon" src="assets/icons/open_scroll.png" alt="" />
+          <div>
+            <p class="tiny-label">MAIN QUEST</p>
+            <h3>EXPERIENCE</h3>
+          </div>
+        </div>
+        
+        <div class="timeline-entry">
+          <div class="entry-head">
+            <h4>
+              <img class="company-logo" src="assets/logos/freee.png" alt="Freee K.K. logo" />
+              Freee K.K.
+            </h4>
+            <p>JUN 2026 — PRESENT</p>
+          </div>
+          <p class="job-title">SENIOR AI ENGINEER</p>
+          <h5 class="entry-subheading">AI / ML tools</h5>
+          <ul>
+            <li>
+              <strong>PII-Shield : </strong>
+              Developed a privacy-preserving LLM gateway that intercepts Claude Code 
+              and Claude Code CLI requests, detects customer PII using a combination of 
+              <b><em>RoBERTa-based NER models, domain-specific entity recognition models, and 
+              regex-based pattern matching</em></b>, and replaces sensitive entities with reversible 
+              placeholders before sending prompts to Anthropic models. 
+              Maintained LLM context through token-based anonymization, and implemented 
+              secure response de-anonymization to restore original values after generation.
+            </li>
+            <li>
+              <strong>Adaptive Model Router : </strong>
+              Developed an <b><em>LLM model routing system</em></b> that classifies user prompts into 
+              Simple, Medium, Complex, and Reasoning categories and dynamically selects the 
+              appropriate model. Built a semantic routing pipeline using <b><em>local Sentence-BERT 
+              embeddings</em></b> and evaluated predictions using LLM as a judge, achieving 
+              <b><em>~81% classification accuracy</em></b>. Reduced estimated inference costs by >60% by 
+              routing simpler queries to lightweight models while reserving expensive 
+              models for complex reasoning tasks.
+            </li>
+          </ul>
+          <h5 class="entry-subheading">AI Enablement</h5>
+          <ul>
+            <li>
+              <strong>Design Doc Plugin :</strong>
+              Built an plugin that automates the creation of Design Document by combining PRD 
+              understanding, codebase analysis, human feedback and organization-specific documentation 
+              workflows. Integrated <b><em>Google Drive MCP</em></b> to automatically publish finalized design 
+              documents to Google Docs. It combined :
+              <ul>
+                <li>
+                  An architecture with specialized <b><em>skills and sub-agents</em></b>
+                  for code browsing, PRD validation, change impact analysis, vulnerability 
+                  identification, and exploring different code paths and execution conditions.
+                </li>
+                <li>
+                  Built interactive workflows with human-in-the-loop decision points, allowing 
+                  engineers to review findings, guide implementation choices, and refine generated 
+                  designs.
+                </li>
+                <li>
+                  Developed Python and Bash-based automation for architecture diagram generation, 
+                  md-to-docx conversion, document structure validation, workflow logging, and 
+                  checkpointing for resumable execution.
+                </li>
+              </ul> 
+            </li>
+          </ul>
+        </div>
+        <div class="timeline-entry secondary">
+          <div class="entry-head">
+            <h4>
+              <img class="company-logo" src="assets/logos/cisco.png" alt="Cisco logo" />
+              Cisco
+            </h4>
+            <p>AUG 2021 — JUN 2026</p>
+          </div>
+          <p class="job-title">SDE 3</p>
+          <h5 class="entry-subheading">AI / MACHINE LEARNING</h5>
+          <ul>
+            <li>
+              <strong>Natural Language Interface for Cisco Switches:</strong>
+              Built a RAG-based Agentic AI that interprets natural language, selects actions
+              across feature checks, config generation, PyATS deployment, verification, and
+              error reporting. Three engineers completed tasks in 20% of the usual time.
+            </li>
+            <li>
+              <strong>Intelligent Contextual Cache:</strong>
+              Designed a user-aware, tag-filtered cache to prioritize relevant documents and
+              reduce response latency.
+            </li>
+            <li>
+              <strong>Root Cause + Code Fix Prediction:</strong>
+              Fine-tuned Llama-2 with LoRA on 9K+ bug reports, achieving 78% file-level
+              accuracy in fix localization.
+            </li>
+            <li>
+              <strong>NLP Log Intelligence:</strong>
+              Classified IOS-XE AAA authentication syslogs by severity and used BERT/DistilBERT
+              for anomaly detection, improving manual severity assignment accuracy by ~22%.
+            </li>
+          </ul>
+          <h5 class="entry-subheading">LEADERSHIP + DEVELOPMENT</h5>
+          <ul>
+            <li>
+              <strong>Bugs and Feature development for IOS-XE ( C, GDB ) : </strong> 
+              <ul>
+                <li>Contributed to platform-independent code for Cisco IOS-XE’s authentication 
+                  and authorization subsystems; brought <b><em>80+ bugs</em></b> to closure, 
+                  developed <b><em>3 features</em></b>, and delivered <b><em>100+ commits</em></b>. </li>
+                <li>Strengthened the reliability and security of IOS-XE—the enterprise OS 
+                  powering millions of devices globally—safeguarding network access for 
+                  <em>hundreds of millions of end-users across 80+ platforms</em>.</li>
+                <li>Enhanced programmability and automation by contributing to NETCONF-based integrations, 
+                  enabling API-driven network management.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Leading and Managing Development : </strong>
+              Led and managed a team of engineers to maintain and enhance an internal company website 
+              leveraging YANG models and XPaths for network programmability. 
+            </li>
+            <li>
+              <strong>MLD (Memory Leak Detector) : </strong>
+              Enhanced a memory leak detection tool that analyzes process core dumps by scanning 
+              for unreferenced heap allocations using hex-dump parsing, mark-and-sweep confirmation, 
+              and parallelized search — automatically generating categorized leak reports 
+              with source-level attribution.
+            </li>
+            <li>
+              <strong>PR Manage-tool : </strong>
+                Built a Python CLI tool and WebEx bot for automating pull request reviewer assignment 
+                using round-robin scheduling, with integrated GitHub API interaction, MongoDB-backed 
+                tracking, email/Webex notifications, and reporting dashboards for team code review 
+                workload management.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="resume-section" id="publications">
+        <div class="section-title">
+          <img class="section-icon" src="assets/icons/scroll.png" alt="" />
+          <div>
+            <p class="tiny-label">UNLOCKED ENTRY</p>
+            <h3>PUBLICATIONS</h3>
+          </div>
+        </div>
+        <article class="publication-card">
+          <span class="book-icon">▣</span>
+          <div>
+            <h4>Static executes-before analysis for event driven programs</h4>
+            <p>
+              ACM Joint European Software Engineering Conference and Symposium on the
+              Foundations of Software Engineering · ESEC/FSE 2022
+            </p>
+            <a href="https://doi.org/10.1145/3540250.3549116" target="_blank" rel="noreferrer">
+              READ PAPER ↗
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <section class="resume-section" id="education">
+        <div class="section-title">
+          <img class="section-icon" src="assets/icons/school.png" alt="" />
+          <div>
+            <p class="tiny-label">TRAINING ARC</p>
+            <h3>EDUCATION</h3>
+          </div>
+        </div>
+        <div class="edu-grid">
+          <article>
+            <span class="year">2019 — 2021</span>
+            <h4>INDIAN INSTITUTE OF SCIENCE</h4>
+            <p>Master’s in Computer Science</p><strong>CGPA 8.3</strong>
+          </article>
+          <article>
+            <span class="year">2015 — 2019</span>
+            <h4>MEDICAPS UNIVERSITY (MITM), INDORE</h4>
+            <p>Bachelor’s in Computer Science</p><strong>CGPA 8.05</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="resume-section" id="projects">
+        <div class="section-title">
+          <span class="number">04</span>
+          <div>
+            <p class="tiny-label">SIDE MISSIONS</p>
+            <h3>ACADEMIC PROJECTS</h3>
+          </div>
+        </div>
+        <div class="project-list">
+          <article>
+            <span class="project-tag">M.TECH THESIS</span>
+            <div>
+              <h4>STATIC ANALYSIS OF EVENT-DRIVEN PROGRAMS</h4>
+              <p>
+                Developed executes-before rules and analysis techniques to detect data races in
+                Android apps.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span class="project-tag">TIME SERIES</span>
+            <div>
+              <h4>COVID-19 PREDICTIONS</h4>
+              <p>
+                Built an Auto Regressive Integrated Moving Average (ARIMA) time-series model.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span class="project-tag">ML</span>
+            <div>
+              <h4>SUIT CLASSIFIER</h4>
+              <p>Built an XGBoost classifier to predict a trump suit in a game of Suits.</p>
+            </div>
+          </article>
+          <article>
+            <span class="project-tag">NLP</span>
+            <div>
+              <h4>SENTENCE CLASSIFICATION</h4>
+              <p>
+                Compared averaged word embeddings (Word2Vec, GloVe, FastText) and Charagram
+                against Yoon Kim’s CNN across SST-1, CR, and TREC.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span class="project-tag">COMPUTER ARCHITECTURE</span>
+            <div>
+              <h4>SUPPORT FOR PAGE WALKER IN SNIPER</h4>
+              <p>
+                Built a page table walker which comes into action on a tlb miss and
+                implemented partial translation caching for more accurate simulation and
+                bench-marking
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="resume-section split-section" id="achievements">
+        <div class="section-title">
+          <span class="number">05</span>
+          <div>
+            <p class="tiny-label">HIGH SCORE</p>
+            <h3>ACHIEVEMENTS</h3>
+          </div>
+        </div>
+        <div class="achievement">
+          <span class="trophy">★</span>
+          <p>
+            Secured <strong>All India Rank 31</strong> (99.969 percentile) in GATE 2019 CS and
+            received a Post-Graduate Scholarship by AICTE.
+          </p>
+        </div>
+      </section>
+
+      <section class="resume-section" id="skills">
+        <div class="section-title">
+          <span class="number">06</span>
+          <div>
+            <p class="tiny-label">INVENTORY</p>
+            <h3>SKILLS</h3>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div>
+            <p class="skill-label">DOMAIN + INTEREST</p>
+            <div class="chips">
+              <span>Machine Learning</span>
+              <span>Automata Theory</span>
+              <span>Formal Methods</span>
+              <span>LLMs</span>
+              <span>NLP</span>
+              <span>Deep Learning</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-label">LANGUAGES</p>
+            <div class="chips">
+              <span>Python</span>
+              <span>C</span>
+              <span>C++</span>
+              <span>Bash</span>
+              <span>JavaScript</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-label">LIBRARIES</p>
+            <div class="chips">
+              <span>PyTorch</span>
+              <span>NumPy</span>
+              <span>Keras</span>
+              <span>Pandas</span>
+              <span>Matplotlib</span>
+              <span>Flask</span>
+            </div>
+          </div>
+          <div>
+            <p class="skill-label">TOOLS</p>
+            <div class="chips">
+              <span>GDB</span>
+              <span>GitHub</span>
+              <span>Docker</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="side-quest-launcher main-side-quest">
+          <button class="dragon-button" id="dragonButton" type="button" aria-label="Open side quests">
+            <img src="assets/icons/dragon.png" alt="" />
+          </button>
+          <button class="side-quest-bubble" id="sideQuestBubble" type="button">SIDE QUESTS?</button>
+        </div>
+        <span>END OF RESUME.LOG</span>
+        <a href="#top">BACK TO TOP ↑</a>
+        <span>© PRANSHUL KUSHWAHA</span>
+      </footer>
+    </main>
+  </div>
+  <div class="quest-modal" id="questModal" hidden role="dialog" aria-modal="true" aria-labelledby="questModalTitle">
+    <div class="modal-panel quest-panel">
+      <div class="modal-heading">
+        <div>
+          <h2 id="questModalTitle">SIDE QUESTS</h2>
+        </div>
+        <button class="modal-close" data-close="questModal" type="button">×</button>
+      </div>
+      <div class="quest-cards" id="questCards"></div>
+      <div class="gallery-view" id="galleryView" hidden>
+        <div class="gallery-toolbar">
+          <button class="gallery-back" id="galleryBack" type="button">← SIDE QUESTS</button>
+          <span class="gallery-counter" id="galleryCounter" aria-live="polite"></span>
+          <button class="gallery-zoom" id="galleryZoom" type="button" aria-pressed="false" hidden>ZOOM</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-preview-view" id="galleryPreviewView" hidden>
+          <button class="gallery-all" id="galleryAll" type="button">← ALL PHOTOS</button>
+          <div class="gallery-stage">
+            <button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Previous photo">‹</button>
+            <figure class="gallery-preview" id="galleryPreview"></figure>
+            <button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Next photo">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/side-quests/manifest.js?v=20261206"></script>
+  <script src="js/dom.js?v=20261206"></script>
+  <script src="js/mode.js?v=20261206"></script>
+  <script src="js/navigation.js?v=20261206"></script>
+  <script src="js/gallery.js?v=20261206"></script>
+  <script src="js/script.js?v=20261206"></script>
+</body>
+</html>
+
