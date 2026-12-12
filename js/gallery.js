@@ -40,7 +40,7 @@ async function loadGalleryManifest() {
     galleries = window.galleryManifest;
     return;
   }
-  const response = await fetch(`${galleryManifestUrl}?v=${Date.now()}`, { cache: 'no-store' });
+  const response = await fetch(galleryManifestUrl, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Gallery manifest failed: ${response.status}`);
   galleries = await response.json();
 }

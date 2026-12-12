@@ -24,7 +24,7 @@ body.formal .quest-log,
 body.formal .quest-log nav a,
 body.formal .contact-box,
 body.formal .contact-item,
-body.formal .resume-download,
+body.formal .document-link,
 body.formal footer,
 body.formal .font-picker,
 body.formal .font-picker select,
@@ -87,7 +87,7 @@ body.formal .font-picker select:focus-visible { outline: 2px solid #72e6ff; outl
 }
 /* Formal mode: restrained type, neutral palette, no game icons. */
  body.formal{--ink:#e6e1d8;--muted:#aaa69d;--paper:#14171b;--line:#3a4148;--purple:#c9c1b1;--purple-dark:#0b0e12;--pink:#c8a66a;--yellow:#b9ad8f;--shadow:#060709;background:var(--paper);color:var(--ink);font-family:var(--formal-body),sans-serif}
- body.formal .quest-log,body.formal .quest-log nav a,body.formal .contact-box,body.formal .contact-item,body.formal .resume-download,body.formal footer{font-family:var(--formal-interface),sans-serif}
+ body.formal .quest-log,body.formal .quest-log nav a,body.formal .contact-box,body.formal .contact-item,body.formal .document-link,body.formal footer{font-family:var(--formal-interface),sans-serif}
 body.formal .quest-log{background:#171b20;border-color:#59616a}
  body.formal .resume-content{--main-primary:var(--formal-display),serif;--main-secondary:var(--formal-body),sans-serif;background-color:#14171b;color:var(--ink)}
  body.formal .resume-content .section-title .tiny-label{font-family:var(--formal-interface),sans-serif!important}
@@ -104,9 +104,7 @@ body.formal .resume-content .achievement{background:#292e33;border-color:#69727a
 body.formal .resume-content .chips span{background:#22282e;border-color:#8c918e;color:#e6e1d8}
 body.formal .profile-picture{border-color:#69727a;box-shadow:6px 6px 0 #080a0d}
 body.formal footer{background:#0f1216;background-image:none;color:#aaa69d;text-shadow:none}
-body.formal .resume-download{background:#22282e;color:#e6e1d8;border-color:#8c918e;box-shadow:3px 3px 0 #080a0d}
  .resume-content .tiny-label,.resume-content .skill-label,.resume-content .project-tag{font-family:'Press Start 2P',monospace}
  body.formal .resume-content .tiny-label,body.formal .resume-content .skill-label,body.formal .resume-content .project-tag{font-family:var(--formal-interface),sans-serif!important}
 .resume-content:before{display:none}
 .mode-icon{font-size:18px;line-height:1;filter:saturate(.85)}
-

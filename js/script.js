@@ -5,6 +5,12 @@ try {
 }
 
 try {
+  window.SiteInitConstellation();
+} catch (error) {
+  console.error('Optional constellation effects failed to initialize.', error);
+}
+
+try {
   window.SiteInitNavigation();
 } catch (error) {
   console.error('Navigation failed to initialize.', error);

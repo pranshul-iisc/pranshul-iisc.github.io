@@ -14,12 +14,11 @@ function applyModeFonts(isFormal) {
   resumeContent.style.setProperty('--main-secondary', "'Geist Pixel', sans-serif");
 }
 
-function initPointerAndScrollEffects(reducedMotion) {
-  if (reducedMotion.matches) return;
-
+function initPointerEffects(reducedMotion) {
   let pointerFrame;
   let latestPointer;
   window.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || !document.body.classList.contains('formal')) return;
     latestPointer = event;
     if (pointerFrame) return;
     pointerFrame = requestAnimationFrame(() => {
@@ -28,19 +27,12 @@ function initPointerAndScrollEffects(reducedMotion) {
       pointerFrame = null;
     });
   }, { passive: true });
-
-  const updateScroll = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-    document.body.style.setProperty('--scroll', progress.toFixed(3));
-  };
-  window.addEventListener('scroll', updateScroll, { passive: true });
-  updateScroll();
 }
 
 function initGradient(reducedMotion) {
   if (!gradientCanvas) return;
   const context = gradientCanvas.getContext('2d');
+  if (!context) return;
   const orbs = [
     { x: .14, y: .2, vx: .00032, vy: .00022, radius: .62, color: '#36218d' },
     { x: .82, y: .18, vx: -.00028, vy: .0003, radius: .7, color: '#087fa5' },
@@ -90,12 +82,10 @@ function initGradient(reducedMotion) {
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
   };
   const movePointer = (event) => {
+    if (reducedMotion.matches || !document.body.classList.contains('formal')) return;
     pointer.x = event.clientX / window.innerWidth;
     pointer.y = event.clientY / window.innerHeight;
     pointer.active = true;
-  };
-  const updateCanvasScroll = () => {
-    document.body.style.setProperty('--scroll-y', `${window.scrollY}px`);
   };
   const drawGradient = (time = 0) => {
     context.clearRect(0, 0, canvasWidth, canvasHeight);
@@ -126,18 +116,26 @@ function initGradient(reducedMotion) {
     context.globalCompositeOperation = 'source-over';
     if (!reducedMotion.matches) gradientFrame = requestAnimationFrame(drawGradient);
   };
+  const syncGradient = () => {
+    cancelAnimationFrame(gradientFrame);
+    gradientFrame = null;
+    if (document.body.classList.contains('formal') && !document.hidden) drawGradient();
+  };
   resizeGradient();
-  window.addEventListener('resize', resizeGradient);
+  window.addEventListener('resize', () => {
+    resizeGradient();
+    if (reducedMotion.matches && document.body.classList.contains('formal')) drawGradient();
+  });
   window.addEventListener('pointermove', movePointer, { passive: true });
-  window.addEventListener('scroll', updateCanvasScroll, { passive: true });
-  updateCanvasScroll();
-  drawGradient();
-  if (reducedMotion.matches) cancelAnimationFrame(gradientFrame);
+  document.addEventListener('visibilitychange', syncGradient);
+  reducedMotion.addEventListener('change', syncGradient);
+  new MutationObserver(syncGradient).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  syncGradient();
 }
 
 window.SiteInitMode = function initMode() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  initPointerAndScrollEffects(reducedMotion);
+  initPointerEffects(reducedMotion);
   initGradient(reducedMotion);
 };
 
