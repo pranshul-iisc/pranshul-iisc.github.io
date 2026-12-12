@@ -17,7 +17,7 @@ index.html                  Main page
 css/                        Separated stylesheets
 js/                         Site logic, modes, navigation, and galleries
 assets/                     Images, icons, and logos
-resume/                     Downloadable resume PDF
+assets/documents/           Downloadable resume and thesis PDFs
 run_this_before_commit.ps1  Refreshes Side Quest gallery manifests
 ```
 

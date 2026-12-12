@@ -68,23 +68,22 @@
         </span>
       </a>
     </nav>
-    <a class="resume-download" href="resume/Pranshul_Resume_2026.pdf" download>DOWNLOAD RESUME ↓</a>
     <details class="contact-box">
       <summary>
         <span>CONTACT</span>
         <span class="contact-summary-icons">
-          <span>✉</span>
+          <span class="contact-glyph">✉</span>
           <span>in</span>
-          <span>☎</span>
+          <span class="contact-glyph contact-phone">☎</span>
         </span>
       </summary>
       <div class="contact-links">
         <a class="contact-item" href="mailto:pranshu.kushwaha@gmail.com">
-          <span class="contact-symbol">✉</span>
+          <span class="contact-symbol contact-glyph">✉</span>
           <span>pranshu.kushwaha@gmail.com</span>
         </a>
         <a class="contact-item" href="tel:+917415741560">
-          <span class="contact-symbol">☎</span>
+          <span class="contact-symbol contact-glyph contact-phone">☎</span>
           <span>+91 74157 41560</span>
         </a>
         <a class="contact-item" href="https://www.linkedin.com/in/pranshul-kushwaha" target="_blank" rel="noreferrer">
@@ -110,13 +109,33 @@
             Senior AI Engineer, Research Enthusiast &amp; Lifelong Geek
           </h3>
           <p class="intro-copy">
-            I'm a Senior AI Engineer with <b><em>5+ years of experience</em></b>. 
-            My work spans theoretical computer science, systems software, 
-            and AI/ML — from networking and operating systems to modern AI applications. 
-            I hold an <b><em>M.Tech (Master’s) in Computer Science from IISc Bangalore</em></b>, 
-            with published research. I am passionate about exploring theoretical and mathematical 
-            foundations of computer science.
+            I'm a Senior AI Engineer with <b><em>5+ years of experience</em></b>.
+            I hold an <b><em>M.Tech (Master’s) in Computer Science from IISc Bangalore</em></b>,
+            with published research. My work spans theoretical computer science, systems software,
+            and AI/ML — from networking and operating systems to modern AI applications.
+            I am passionate about exploring theoretical and mathematical foundations of
+            computer science.
           </p>
+          <div class="document-links">
+            <a class="document-link" href="assets/documents/Pranshul_Resume_2027.pdf" target="_blank" rel="noopener noreferrer">
+              RESUME
+              <svg class="document-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </a>
+            <a class="document-link" href="assets/documents/M_Tech_Thesis.pdf" target="_blank" rel="noopener noreferrer">
+              M.TECH. THESIS
+              <svg class="document-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </a>
+            <a class="document-link" href="https://doi.org/10.1145/3540250.3549116" target="_blank" rel="noopener noreferrer">
+              READ RESEARCH PAPER
+              <svg class="document-arrow document-arrow-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </a>
+          </div>
         </div>
         <img class="profile-picture" src="assets/images/profile_pic.jpg" alt="Portrait of Pranshul Kushwaha" />
       </section>
@@ -129,7 +148,7 @@
             <h3>EXPERIENCE</h3>
           </div>
         </div>
-        
+
         <div class="timeline-entry">
           <div class="entry-head">
             <h4>
@@ -142,51 +161,82 @@
           <h5 class="entry-subheading">AI / ML tools</h5>
           <ul>
             <li>
-              <strong>PII-Shield : </strong>
-              Developed a privacy-preserving LLM gateway that intercepts Claude Code 
-              and Claude Code CLI requests, detects customer PII using a combination of 
-              <b><em>RoBERTa-based NER models, domain-specific entity recognition models, and 
-              regex-based pattern matching</em></b>, and replaces sensitive entities with reversible 
-              placeholders before sending prompts to Anthropic models. 
-              Maintained LLM context through token-based anonymization, and implemented 
-              secure response de-anonymization to restore original values after generation.
+              <strong>PII-Shield (Privacy-Preserving LLM Gateway) : </strong>
+              Built a privacy-preserving gateway for Claude Code, CLI, and Web,
+              using reversible placeholder-based anonymization to mask customer PII before
+              LLM requests, preserve context, and securely restore original values in responses.
+              <ul>
+                <li>
+                  <b><em>PII Detection:</em></b>
+                  Combined <b><em>RoBERTa-based NER, domain-specific models</em></b>, and regex for
+                  sensitive entity detection.
+                </li>
+                <li>
+                  <b><em>Chrome Extension:</em></b>
+                  Manipulated Claude Web's DOM to
+                  transparently mask outgoing PII and restore original values in the interface.
+                </li>
+                <li>
+                <b><em>Evaluation:</em></b>
+                Built a benchmark using public datasets and synthetic PII samples,
+                achieving a <b><em>4.5% leakage rate</em></b>.
+                </li>
+              </ul>
             </li>
             <li>
               <strong>Adaptive Model Router : </strong>
-              Developed an <b><em>LLM model routing system</em></b> that classifies user prompts into 
-              Simple, Medium, Complex, and Reasoning categories and dynamically selects the 
-              appropriate model. Built a semantic routing pipeline using <b><em>local Sentence-BERT 
-              embeddings</em></b> and evaluated predictions using LLM as a judge, achieving 
-              <b><em>~81% classification accuracy</em></b>. Reduced estimated inference costs by >60% by 
-              routing simpler queries to lightweight models while reserving expensive 
-              models for complex reasoning tasks.
+              Developed an <b><em>LLM model routing system</em></b> that classifies
+              user prompts into Simple, Medium, Complex, and Reasoning categories
+              and dynamically selects the appropriate model based on task complexity
+              to optimize inference costs.
+              <ul>
+                <li>
+                  <b><em>Semantic Routing:</em></b>
+                  Built a classification pipeline using
+                  <b><em>local Sentence-BERT embeddings</em></b> for prompt
+                  complexity assessment.
+                </li>
+                <li>
+                  <b><em>Evaluation:</em></b>
+                  Achieved <b><em>~81% classification accuracy</em></b>, validated
+                  using LLM-as-a-judge.
+                </li>
+                <li>
+                  <b><em>Cost Optimization:</em></b>
+                  Reduced estimated <b><em>inference costs by >60%</em></b> by routing
+                  simpler queries to lightweight models while reserving advanced models
+                  for complex tasks.
+                </li>
+              </ul>
             </li>
           </ul>
           <h5 class="entry-subheading">AI Enablement</h5>
           <ul>
             <li>
               <strong>Design Doc Plugin :</strong>
-              Built an plugin that automates the creation of Design Document by combining PRD 
-              understanding, codebase analysis, human feedback and organization-specific documentation 
-              workflows. Integrated <b><em>Google Drive MCP</em></b> to automatically publish finalized design 
-              documents to Google Docs. It combined :
+              Developed a Design Document automation plugin combining PRD analysis,
+              codebase exploration, and human feedback, with <b><em>Google Drive MCP</em></b> integration
+              for publishing finalized designs to Google Docs.
               <ul>
                 <li>
-                  An architecture with specialized <b><em>skills and sub-agents</em></b>
-                  for code browsing, PRD validation, change impact analysis, vulnerability 
-                  identification, and exploring different code paths and execution conditions.
+                  <b><em>Agentic Architecture: </em></b>
+                  Built specialized <b><em>skills and sub-agents</em></b> for PRD validation,
+                  code exploration, change impact analysis, and vulnerability detection.
                 </li>
                 <li>
-                  Built interactive workflows with human-in-the-loop decision points, allowing 
-                  engineers to review findings, guide implementation choices, and refine generated 
+                  <b><em></em>Human-in-the-Loop: </em></b>
+                  Enabled interactive reviews and engineer-guided design decisions.
+                  Built interactive workflows with human-in-the-loop decision points, allowing
+                  engineers to review findings, guide implementation choices, and refine generated
                   designs.
                 </li>
                 <li>
-                  Developed Python and Bash-based automation for architecture diagram generation, 
-                  md-to-docx conversion, document structure validation, workflow logging, and 
-                  checkpointing for resumable execution.
+                  <b><em>Automation: </em></b>
+                  Developed Python/Bash scripts for architecture diagrams, Markdown-to-DOCX
+                  conversion, document validation, logging, and resumable execution through
+                  checkpointing.
                 </li>
-              </ul> 
+              </ul>
             </li>
           </ul>
         </div>
@@ -226,35 +276,35 @@
           <h5 class="entry-subheading">LEADERSHIP + DEVELOPMENT</h5>
           <ul>
             <li>
-              <strong>Bugs and Feature development for IOS-XE ( C, GDB ) : </strong> 
+              <strong>Bugs and Feature development for IOS-XE ( C, GDB ) : </strong>
               <ul>
-                <li>Contributed to platform-independent code for Cisco IOS-XE’s authentication 
-                  and authorization subsystems; brought <b><em>80+ bugs</em></b> to closure, 
+                <li>Contributed to platform-independent code for Cisco IOS-XE’s authentication
+                  and authorization subsystems; brought <b><em>80+ bugs</em></b> to closure,
                   developed <b><em>3 features</em></b>, and delivered <b><em>100+ commits</em></b>. </li>
-                <li>Strengthened the reliability and security of IOS-XE—the enterprise OS 
-                  powering millions of devices globally—safeguarding network access for 
+                <li>Strengthened the reliability and security of IOS-XE—the enterprise OS
+                  powering millions of devices globally—safeguarding network access for
                   <em>hundreds of millions of end-users across 80+ platforms</em>.</li>
-                <li>Enhanced programmability and automation by contributing to NETCONF-based integrations, 
+                <li>Enhanced programmability and automation by contributing to NETCONF-based integrations,
                   enabling API-driven network management.</li>
               </ul>
             </li>
             <li>
               <strong>Leading and Managing Development : </strong>
-              Led and managed a team of engineers to maintain and enhance an internal company website 
-              leveraging YANG models and XPaths for network programmability. 
+              Led and managed a team of engineers to maintain and enhance an internal company website
+              leveraging YANG models and XPaths for network programmability.
             </li>
             <li>
               <strong>MLD (Memory Leak Detector) : </strong>
-              Enhanced a memory leak detection tool that analyzes process core dumps by scanning 
-              for unreferenced heap allocations using hex-dump parsing, mark-and-sweep confirmation, 
-              and parallelized search — automatically generating categorized leak reports 
+              Enhanced a memory leak detection tool that analyzes process core dumps by scanning
+              for unreferenced heap allocations using hex-dump parsing, mark-and-sweep confirmation,
+              and parallelized search — automatically generating categorized leak reports
               with source-level attribution.
             </li>
             <li>
               <strong>PR Manage-tool : </strong>
-                Built a Python CLI tool and WebEx bot for automating pull request reviewer assignment 
-                using round-robin scheduling, with integrated GitHub API interaction, MongoDB-backed 
-                tracking, email/Webex notifications, and reporting dashboards for team code review 
+                Built a Python CLI tool and WebEx bot for automating pull request reviewer assignment
+                using round-robin scheduling, with integrated GitHub API interaction, MongoDB-backed
+                tracking, email/Webex notifications, and reporting dashboards for team code review
                 workload management.
             </li>
           </ul>
@@ -473,12 +523,12 @@
       </div>
     </div>
   </div>
-  <script src="assets/side-quests/manifest.js?v=20261206"></script>
-  <script src="js/dom.js?v=20261206"></script>
-  <script src="js/mode.js?v=20261206"></script>
-  <script src="js/navigation.js?v=20261206"></script>
-  <script src="js/gallery.js?v=20261206"></script>
-  <script src="js/script.js?v=20261206"></script>
+  <script src="assets/side-quests/manifest.js"></script>
+  <script src="js/dom.js"></script>
+  <script src="js/mode.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/constellation.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
-
