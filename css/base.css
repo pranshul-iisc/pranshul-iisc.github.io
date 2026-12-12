@@ -129,6 +129,7 @@ footer{background-color:transparent;background-image:url('../assets/backgrounds/
   stroke-linecap: square;
   stroke-linejoin: miter;
 }
+body:not(.formal) .document-arrow { color: var(--pink); }
 .document-arrow-external { transform: rotate(-135deg); }
 .document-link:hover {
   color: #fff;

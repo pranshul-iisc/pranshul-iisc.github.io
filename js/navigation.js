@@ -1,10 +1,23 @@
 const { mobileMenuToggle, questLog } = window.SiteDom;
 
 window.SiteInitNavigation = function initNavigation() {
+  const setMenuOpen = (isOpen) => {
+    questLog.classList.toggle('is-open', isOpen);
+    mobileMenuToggle?.setAttribute('aria-expanded', String(isOpen));
+    const icon = mobileMenuToggle?.querySelector('span');
+    if (icon) icon.textContent = isOpen ? '×' : '☰';
+  };
+
   mobileMenuToggle?.addEventListener('click', () => {
-    const isOpen = questLog.classList.toggle('is-open');
-    mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-    mobileMenuToggle.querySelector('span').textContent = isOpen ? '×' : '☰';
+    setMenuOpen(!questLog.classList.contains('is-open'));
+  });
+
+  // Summary toggles only expand Contact; navigation and mode actions close the menu.
+  questLog?.addEventListener('click', (event) => {
+    if (window.matchMedia('(max-width: 900px)').matches
+      && event.target.closest('nav a, #themeToggle, .contact-links a')) {
+      setMenuOpen(false);
+    }
   });
 
   const links = [...document.querySelectorAll('.quest-log nav a')];
@@ -17,25 +30,4 @@ window.SiteInitNavigation = function initNavigation() {
     });
   }, { rootMargin: '-20% 0px -65% 0px' });
   sections.forEach((section) => section && observer.observe(section));
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.resume-section, .intro-panel').forEach((section) => {
-    section.classList.add('reveal-on-scroll');
-    revealObserver.observe(section);
-  });
-
-  links.forEach((link) => link.addEventListener('click', () => {
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      questLog.classList.remove('is-open');
-      mobileMenuToggle.setAttribute('aria-expanded', 'false');
-      mobileMenuToggle.querySelector('span').textContent = '☰';
-    }
-  }));
 };
